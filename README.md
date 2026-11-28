@@ -1,6 +1,10 @@
 # Dental Voice AI Agent
 
-A voice-powered dental office receptionist built on [SignalWire AI Agents](https://github.com/signalwire/signalwire-agents) and the [OpenDental API](https://www.opendental.com/site/apispecification.html). Patients call in and the AI handles appointment booking, confirmation, rescheduling, cancellation, and insurance management. An outbound agent proactively calls patients to confirm upcoming appointments and remind them about overdue recalls.
+An AI voice agent for dental practices, connected live to the [OpenDental API](https://www.opendental.com/site/apispecification.html). Patients call in and the AI handles appointment booking, confirmation, rescheduling, cancellation, and insurance management. An outbound agent proactively calls patients to confirm upcoming appointments and remind them about overdue recalls.
+
+![How it works](docs/architecture-overview.svg)
+
+![Inbound call journey](docs/inbound-call-journey.svg)
 
 ## Table of Contents
 
@@ -25,7 +29,7 @@ A voice-powered dental office receptionist built on [SignalWire AI Agents](https
 - [State Machine Reference](#state-machine-reference)
   - [Inbound Steps](#inbound-steps)
   - [Outbound Steps](#outbound-steps)
-- [SWAIG Tools Reference](#swaig-tools-reference)
+- [AI Tools Reference](#ai-tools-reference)
   - [Inbound Tools (19)](#inbound-tools)
   - [Outbound Tools (8)](#outbound-tools)
 - [OpenDental API Functions](#opendental-api-functions)
@@ -39,7 +43,7 @@ A voice-powered dental office receptionist built on [SignalWire AI Agents](https
                      ┌─────────────────────────────────────────────────────┐
                      │                   agent.py                          │
 Inbound              │                                                     │
-Caller  ──▶  SignalWire  ──▶  DentalAgent (/swml)                          │
+Caller  ──▶  Voice AI    ──▶  DentalAgent (/swml)                          │
                      │              │                                      │
                      │              ├──▶ opendental_client.py ──▶ OpenDental API
                      │              │         │                            │
@@ -52,7 +56,7 @@ Caller  ──▶  SignalWire  ──▶  DentalAgent (/swml)                   
                      │  confirmation_runner.py                             │
                      │     │  APScheduler / manual trigger                 │
                      │     │  Queries appointments + recalls               │
-                     │     └──▶ SignalWire Calls API ──▶ outbound calls    │
+                     │     └──▶ Voice Calls API ──▶ outbound calls         │
                      │                                                     │
                      │  Dashboard API                                      │
                      │     GET  /api/confirmations                         │
@@ -64,9 +68,9 @@ Caller  ──▶  SignalWire  ──▶  DentalAgent (/swml)                   
 
 | File | Purpose |
 |------|---------|
-| `agent.py` | Main entry point. Defines `DentalAgent` (19 SWAIG tools, state machine, per-call config), registers `OutboundConfirmAgent`, dashboard endpoints, and the HTTP server. |
-| `outbound_agent.py` | `OutboundConfirmAgent` — stripped-down agent for outbound confirmation and recall calls. 8 SWAIG tools, simpler state machine. |
-| `confirmation_runner.py` | Scheduler that queries upcoming appointments and recalls, builds a call queue, and initiates outbound calls via the SignalWire Calls API. |
+| `agent.py` | Main entry point. Defines `DentalAgent` (19 AI tools, state machine, per-call config), registers `OutboundConfirmAgent`, dashboard endpoints, and the HTTP server. |
+| `outbound_agent.py` | `OutboundConfirmAgent` — stripped-down agent for outbound confirmation and recall calls. 8 AI tools, simpler state machine. |
+| `confirmation_runner.py` | Scheduler that queries upcoming appointments and recalls, builds a call queue, and initiates outbound calls via the voice platform's Calls API. |
 | `opendental_client.py` | All OpenDental API interactions. 30 API functions + 2 voice formatters. In mock mode, API functions are transparently replaced by SQLite equivalents. |
 | `config.py` | Environment variable loader with validation. |
 | `state_store.py` | SQLite store for transient per-call state (slot selections, booking progress) and call logs. |
@@ -580,7 +584,7 @@ The `confirmation_runner.py` manages the outbound call queue:
 │            ▼                                                        │
 │  ┌───────────────────────────────────────────┐                      │
 │  │ 3. For each entry (max concurrent: 2)     │                      │
-│  │    POST SignalWire Calls API              │                      │
+│  │    POST Voice Calls API                   │                      │
 │  │    {"command":"dial", "params":{          │                      │
 │  │      "to": patient_phone,                 │                      │
 │  │      "url": "https://u:p@host/outbound    │                      │
@@ -591,7 +595,7 @@ The `confirmation_runner.py` manages the outbound call queue:
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-The SWML URL includes basic auth credentials so SignalWire can authenticate when fetching the agent configuration. Query parameters (`call_type`, `pat_num`, `apt_num`, `recall_type`) inject context into the outbound agent's `_per_call_config()`.
+The SWML URL includes basic auth credentials so the voice platform can authenticate when fetching the agent configuration. Query parameters (`call_type`, `pat_num`, `apt_num`, `recall_type`) inject context into the outbound agent's `_per_call_config()`.
 
 In mock mode, calls are logged instead of actually initiated.
 
@@ -829,7 +833,7 @@ For patients due for recall (cleaning, checkup) who haven't scheduled yet.
 
 ---
 
-## SWAIG Tools Reference
+## AI Tools Reference
 
 ### Inbound Tools
 
@@ -949,9 +953,9 @@ All functions in `opendental_client.py`. In mock mode, API functions are replace
 | `OPENDENTAL_BASE_URL` | No | `https://api.opendental.com/api/v1` | OpenDental API base URL |
 | `OPENDENTAL_DEVELOPER_KEY` | Yes* | -- | OpenDental developer API key |
 | `OPENDENTAL_CUSTOMER_KEY` | Yes* | -- | OpenDental customer API key |
-| `SIGNALWIRE_PROJECT_ID` | Yes | -- | SignalWire project ID |
-| `SIGNALWIRE_TOKEN` | Yes | -- | SignalWire API token |
-| `SIGNALWIRE_SPACE` | Yes | -- | SignalWire space (e.g., `yourspace.signalwire.com`) |
+| `SIGNALWIRE_PROJECT_ID` | Yes | -- | Voice platform project ID |
+| `SIGNALWIRE_TOKEN` | Yes | -- | Voice platform API token |
+| `SIGNALWIRE_SPACE` | Yes | -- | Voice platform space hostname |
 | `SIGNALWIRE_PHONE_NUMBER` | Yes | -- | Inbound phone number |
 | `DISPLAY_PHONE_NUMBER` | No | -- | Display-formatted phone number |
 | `SWML_BASIC_AUTH_USER` | No | -- | Basic auth user for SWML webhook |
@@ -988,14 +992,14 @@ All functions in `opendental_client.py`. In mock mode, API functions are replace
 
 ## Testing
 
-Run the SWAIG flow test harness to verify all 27 tools across both agents:
+Run the flow test harness to verify all 27 tools across both agents:
 
 ```bash
 ./test_flow.sh           # run all tests
-./test_flow.sh --debug   # verbose output showing swaig-test commands and responses
+./test_flow.sh --debug   # verbose output showing tool-test commands and responses
 ```
 
-The test harness uses `swaig-test` with persistent call state (`--call-id`) and injected global data (`--custom-data`) to simulate complete conversation flows:
+The test harness uses the tool tester with persistent call state (`--call-id`) and injected global data (`--custom-data`) to simulate complete conversation flows:
 
 | Section | What It Tests |
 |---------|--------------|

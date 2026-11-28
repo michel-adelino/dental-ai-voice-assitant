@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#f8fafc"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#0f172a">Inbound Call Journey</text>
+  <text x="40" y="80" font-size="15" fill="#64748b">Every call is guided by a step-by-step state machine, so the AI stays on task and every action hits OpenDental</text>
+
+  <!-- Stage 1: Greeting -->
+  <g filter="url(#s)"><rect x="40" y="215" width="170" height="110" rx="14" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="125" y="248" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="1">STEP 1</text>
+  <text x="125" y="275" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Greeting</text>
+  <text x="125" y="298" font-size="13" fill="#64748b" text-anchor="middle">Caller ID lookup</text>
+  <text x="125" y="314" font-size="13" fill="#64748b" text-anchor="middle">in OpenDental</text>
+
+  <!-- Stage 2: Identity -->
+  <g filter="url(#s)">
+    <rect x="270" y="130" width="200" height="110" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect x="270" y="300" width="200" height="110" rx="14" fill="#fef3c7" stroke="#fde68a"/>
+  </g>
+  <text x="370" y="160" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle" letter-spacing="1">KNOWN PATIENT</text>
+  <text x="370" y="187" font-size="17" font-weight="700" fill="#1e3a8a" text-anchor="middle">Verify Identity</text>
+  <text x="370" y="210" font-size="13" fill="#1e40af" text-anchor="middle">Confirm date of birth</text>
+  <text x="370" y="226" font-size="13" fill="#1e40af" text-anchor="middle">before sharing details</text>
+  <text x="370" y="330" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle" letter-spacing="1">NEW CALLER</text>
+  <text x="370" y="357" font-size="17" font-weight="700" fill="#78350f" text-anchor="middle">Onboard Patient</text>
+  <text x="370" y="380" font-size="13" fill="#92400e" text-anchor="middle">Name, DOB, phone, email</text>
+  <text x="370" y="396" font-size="13" fill="#92400e" text-anchor="middle">→ new patient record</text>
+
+  <!-- Stage 3: Intent -->
+  <g filter="url(#s)"><rect x="530" y="215" width="170" height="110" rx="14" fill="#0f172a"/></g>
+  <text x="615" y="248" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="1">STEP 3</text>
+  <text x="615" y="275" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">What do you need?</text>
+  <text x="615" y="298" font-size="13" fill="#cbd5e1" text-anchor="middle">AI understands intent</text>
+  <text x="615" y="314" font-size="13" fill="#cbd5e1" text-anchor="middle">and routes the call</text>
+
+  <!-- Stage 4: Flows -->
+  <g filter="url(#s)">
+    <rect x="760" y="110" width="250" height="72" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <rect x="760" y="192" width="250" height="72" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect x="760" y="274" width="250" height="72" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <rect x="760" y="356" width="250" height="72" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <rect x="760" y="438" width="250" height="72" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+  </g>
+  <g font-size="16" font-weight="700">
+    <text x="780" y="140" fill="#047857">📅 Book appointment</text>
+    <text x="780" y="222" fill="#1d4ed8">✅ Confirm appointment</text>
+    <text x="780" y="304" fill="#6d28d9">🔄 Reschedule</text>
+    <text x="780" y="386" fill="#b91c1c">✖ Cancel</text>
+    <text x="780" y="468" fill="#c2410c">🛡 Insurance</text>
+  </g>
+  <g font-size="12.5">
+    <text x="780" y="163" fill="#065f46">Preferences → open slots → book</text>
+    <text x="780" y="245" fill="#1e40af">Find upcoming visit → mark confirmed</text>
+    <text x="780" y="327" fill="#5b21b6">New preferences → move to new slot</text>
+    <text x="780" y="409" fill="#991b1b">Read back details → cancel on yes</text>
+    <text x="780" y="491" fill="#9a3412">Read plan on file or add new coverage</text>
+  </g>
+
+  <!-- Stage 5: Wrap up -->
+  <g filter="url(#s)"><rect x="1050" y="215" width="120" height="110" rx="14" fill="#fff" stroke="#e2e8f0"/></g>
+  <text x="1110" y="248" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="1">STEP 5</text>
+  <text x="1110" y="275" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Wrap Up</text>
+  <text x="1110" y="298" font-size="13" fill="#64748b" text-anchor="middle">Anything</text>
+  <text x="1110" y="314" font-size="13" fill="#64748b" text-anchor="middle">else?</text>
+
+  <!-- Arrows -->
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <path d="M210 255 C240 255 240 185 265 185" marker-end="url(#a)"/>
+    <path d="M210 285 C240 285 240 355 265 355" marker-end="url(#a)"/>
+    <path d="M470 185 C500 185 500 255 525 255" marker-end="url(#a)"/>
+    <path d="M470 355 C500 355 500 285 525 285" marker-end="url(#a)"/>
+    <path d="M700 260 C730 260 730 146 755 146" marker-end="url(#a)"/>
+    <path d="M700 265 C730 265 730 228 755 228" marker-end="url(#a)"/>
+    <path d="M700 275 C730 275 730 310 755 310" marker-end="url(#a)"/>
+    <path d="M700 280 C730 280 730 392 755 392" marker-end="url(#a)"/>
+    <path d="M700 285 C730 285 730 474 755 474" marker-end="url(#a)"/>
+    <path d="M1010 270 H1045" marker-end="url(#a)"/>
+  </g>
+
+  <text x="40" y="535" font-size="12" fill="#94a3b8">After each task the caller can start another request. Failed searches go to an error-recovery step that offers new dates instead of dead-ending the call.</text>
+</svg>

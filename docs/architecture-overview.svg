@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="#f8fafc"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#0f172a">Dental Voice AI Agent — How It Works</text>
+  <text x="40" y="80" font-size="15" fill="#64748b">An AI receptionist that answers patient calls and makes reminder calls, connected live to OpenDental</text>
+
+  <!-- Column headers -->
+  <g font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.5">
+    <text x="60" y="122">PATIENTS</text>
+    <text x="275" y="122">VOICE AI</text>
+    <text x="520" y="122">AGENT SERVER (Python)</text>
+    <text x="935" y="122">PRACTICE DATA</text>
+  </g>
+
+  <!-- Patients -->
+  <g filter="url(#s)">
+    <rect x="40" y="150" width="170" height="120" rx="14" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="40" y="380" width="170" height="120" rx="14" fill="#fff" stroke="#e2e8f0"/>
+  </g>
+  <text x="125" y="195" font-size="30" text-anchor="middle">📞</text>
+  <text x="125" y="228" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Patient calls in</text>
+  <text x="125" y="250" font-size="13" fill="#64748b" text-anchor="middle">Inbound, 24/7</text>
+  <text x="125" y="425" font-size="30" text-anchor="middle">📲</text>
+  <text x="125" y="458" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">Patient is called</text>
+  <text x="125" y="480" font-size="13" fill="#64748b" text-anchor="middle">Confirmations &amp; recalls</text>
+
+  <!-- Voice AI layer -->
+  <g filter="url(#s)"><rect x="265" y="150" width="190" height="350" rx="14" fill="#eff6ff" stroke="#bfdbfe"/></g>
+  <text x="360" y="190" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">Voice AI Layer</text>
+  <text x="360" y="212" font-size="13" fill="#3b82f6" text-anchor="middle">Telephony · Speech · LLM</text>
+  <g font-size="13" fill="#1e3a8a">
+    <text x="290" y="262">• Phone number &amp; telephony</text>
+    <text x="290" y="290">• Speech-to-text / TTS</text>
+    <text x="290" y="318">• LLM conversation</text>
+    <text x="290" y="346">• Calls agent tools</text>
+    <text x="290" y="374">  over HTTPS webhooks</text>
+    <text x="290" y="416">• Calls API places</text>
+    <text x="290" y="438">  outbound calls</text>
+  </g>
+
+  <!-- Agent server container -->
+  <rect x="505" y="140" width="380" height="440" rx="16" fill="#fff" stroke="#cbd5e1" stroke-dasharray="6 5"/>
+  <text x="525" y="166" font-size="13" font-weight="600" fill="#64748b">agent.py · one HTTP server</text>
+
+  <g filter="url(#s)">
+    <rect x="525" y="180" width="340" height="110" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <rect x="525" y="305" width="340" height="80" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <rect x="525" y="400" width="340" height="80" rx="12" fill="#faf5ff" stroke="#e9d5ff"/>
+    <rect x="525" y="495" width="340" height="70" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+  </g>
+  <text x="545" y="208" font-size="16" font-weight="700" fill="#047857">DentalAgent  <tspan font-size="12" font-weight="400" fill="#059669">/swml</tspan></text>
+  <text x="545" y="232" font-size="13" fill="#065f46">Inbound receptionist · 19 tools · 24-step state machine</text>
+  <text x="545" y="256" font-size="13" fill="#065f46">Recognize caller → verify → book · confirm ·</text>
+  <text x="545" y="276" font-size="13" fill="#065f46">reschedule · cancel · insurance</text>
+
+  <text x="545" y="333" font-size="16" font-weight="700" fill="#6d28d9">OutboundConfirmAgent  <tspan font-size="12" font-weight="400" fill="#7c3aed">/outbound</tspan></text>
+  <text x="545" y="357" font-size="13" fill="#5b21b6">Confirm appointments · recall reminders</text>
+  <text x="545" y="375" font-size="13" fill="#5b21b6">8 tools · can reschedule or cancel on the call</text>
+
+  <text x="545" y="428" font-size="16" font-weight="700" fill="#7e22ce">Confirmation Runner</text>
+  <text x="545" y="452" font-size="13" fill="#6b21a8">Scheduler (9 AM weekdays) or manual trigger</text>
+  <text x="545" y="470" font-size="13" fill="#6b21a8">Builds call queue · max 2 concurrent calls</text>
+
+  <text x="545" y="523" font-size="16" font-weight="700" fill="#c2410c">Dashboard API</text>
+  <text x="545" y="547" font-size="13" fill="#9a3412">/api/confirmations · /api/recalls · /api/calls</text>
+
+  <!-- Data -->
+  <g filter="url(#s)">
+    <rect x="935" y="180" width="225" height="150" rx="14" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="935" y="355" width="225" height="125" rx="14" fill="#fff" stroke="#e2e8f0"/>
+  </g>
+  <text x="955" y="210" font-size="16" font-weight="700" fill="#0f172a">OpenDental API</text>
+  <g font-size="13" fill="#475569">
+    <text x="955" y="236">Patients · Appointments</text>
+    <text x="955" y="256">Providers · Open slots</text>
+    <text x="955" y="276">Recalls · Insurance</text>
+  </g>
+  <rect x="955" y="292" width="185" height="24" rx="12" fill="#fef3c7"/>
+  <text x="1047" y="309" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">Mock mode: local SQLite</text>
+
+  <text x="955" y="385" font-size="16" font-weight="700" fill="#0f172a">State Store</text>
+  <text x="955" y="405" font-size="12" fill="#94a3b8">SQLite</text>
+  <g font-size="13" fill="#475569">
+    <text x="955" y="432">Per-call progress</text>
+    <text x="955" y="452">Slot selections · Call logs</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M210 210 H260" marker-end="url(#a)"/>
+    <path d="M455 235 H520" marker-end="url(#a)" marker-start="url(#a)"/>
+    <path d="M865 245 H930" marker-end="url(#a)"/>
+    <path d="M865 345 C900 345 900 260 930 260" marker-end="url(#a)"/>
+    <path d="M865 205 C910 205 900 400 930 410" marker-end="url(#a)"/>
+  </g>
+  <g stroke="#7c3aed" stroke-width="2" fill="none">
+    <path d="M520 440 C480 440 480 440 460 440" marker-end="url(#b)"/>
+    <path d="M260 440 H215" marker-end="url(#b)"/>
+    <path d="M455 345 H520" marker-end="url(#b)"/>
+  </g>
+  <text x="487" y="228" font-size="11" fill="#475569" text-anchor="middle">SWML</text>
+  <text x="487" y="337" font-size="11" fill="#7c3aed" text-anchor="middle">SWML</text>
+  <text x="487" y="432" font-size="11" fill="#7c3aed" text-anchor="middle">dial</text>
+
+  <!-- Legend -->
+  <g font-size="13" fill="#475569">
+    <line x1="40" y1="560" x2="75" y2="560" stroke="#475569" stroke-width="2.5"/>
+    <text x="85" y="565">Inbound call path</text>
+    <line x1="230" y1="560" x2="265" y2="560" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="275" y="565">Outbound call path</text>
+  </g>
+  <text x="40" y="595" font-size="12" fill="#94a3b8">Python · OpenDental REST API · SQLite · APScheduler</text>
+</svg>
